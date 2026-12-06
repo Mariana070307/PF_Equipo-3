@@ -176,7 +176,7 @@ public class Estetica {
              System.out.println(" 2. Caballero "+ dinero(PRECIO_CORTE_CABALLERO));
              System.out.println(" 3. Infantil  "+ dinero(PRECIO_CORTE_INFANTIL));
           }
-                int cantidad = leerEntero(mensaje: "cantidad: ", minimo: 1, Integer.MAX_VALUE);
+                int cantidad = leerEntero(mensaje: "Cantidad: ", minimo: 1, Integer.MAX_VALUE);
  
             double precioUnit = obtenerPrecio(opcion, tipoCorte);
             double importe = precioUnit * cantidad;
