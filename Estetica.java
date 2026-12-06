@@ -175,6 +175,7 @@ public class Estetica {
              System.out.println(" 1. Dama    "+ dinero(PRECIO_CORTE_DAMA));
              System.out.println(" 2. Caballero "+ dinero(PRECIO_CORTE_CABALLERO));
              System.out.println(" 3. Infantil  "+ dinero(PRECIO_CORTE_INFANTIL));
+             tipoCorte = leerEntero("Tipo de corte: ", 1, 3);
           }
                 int cantidad = leerEntero(mensaje: "Cantidad: ", minimo: 1, Integer.MAX_VALUE);
               
