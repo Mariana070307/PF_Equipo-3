@@ -166,7 +166,7 @@ public class Estetica {
             System.out.println("--- MENU DE SERVICIOS ---");
             System.out.println("1. Manicure (2x1) " + dinero(PRECIO_MANICURE));
             System.out.println("2. Pedicure       " + dinero(PRECIO_PEDICURE));
-            System.out.println("3. Corte de cabello desde " + dinero(PRRECIO_CORTE_CABALLERO));
+            System.out.println("3. Corte de cabello desde " + dinero(PRECIO_CORTE_CABALLERO));
             System.out.println("0. Retroceder");
             int opcion = leerEntero("Elige una opcion: ", 0, 3);
 
@@ -224,7 +224,7 @@ public class Estetica {
         System.out.println("----Detalle----");
         System.out.println(detalle);
         System.out.println("Total de servicios: " + totalProductos);
-        System.out.println("---------------")
+        System.out.println("---------------");
         System.out.println("IVA (16%):            " + dinero(iva));
         System.out.println("TOTAL:                " + dinero(total));
         if (metodoPago == 1) {
