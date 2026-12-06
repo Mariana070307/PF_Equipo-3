@@ -190,6 +190,7 @@ public class Estetica {
             if (opcion == 3) {
                tipoCorte= LeerEntero(mensaje: "Tipo de corte (1 = Dama, 2 = Caballero, 3 = Infantil): ", minimo:1, maximo: 3);
             }
+         
             int cantidad = leerEntero("Cantidad: ", 1, Integer.MAX_VALUE);
             if (cantidad == 0) {
                 continue;
@@ -247,6 +248,8 @@ public class Estetica {
         System.out.println("Subtotal:             " + dinero(subtotal));
         System.out.println("Descuento: -" + dinero(descuento));
         System.out.println("Subtotal c/descuento: " + dinero(baseGravable));
+        System.out.println("----Detalle----");
+        System.out.println(detalle);
         System.out.println("IVA (16%):            " + dinero(iva));
         System.out.println("TOTAL:                " + dinero(total));
         if (metodoPago == 1) {
