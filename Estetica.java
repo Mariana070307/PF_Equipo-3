@@ -177,7 +177,15 @@ public class Estetica {
              System.out.println(" 3. Infantil  "+ dinero(PRECIO_CORTE_INFANTIL));
           }
                 int cantidad = leerEntero(mensaje: "Cantidad: ", minimo: 1, Integer.MAX_VALUE);
- 
+              
+            largoAntes = detalle.length();
+            detalle.append(String.format("%-30s x%-3d %10s%n",
+                    obtenerNombre(opcion, tipoCorte), cantidad, dinero(importe)));
+            ultimoImporte = importe;
+            ultimaCantidad = cantidad;
+            ultimoEraManicure = (opcion == 1);
+            hayUltimo = true;
+         
             double precioUnit = obtenerPrecio(opcion, tipoCorte);
             double importe = precioUnit * cantidad;
             subtotal += importe;
@@ -211,7 +219,7 @@ public class Estetica {
             pagoCon = leerMonto("Efectivo recibido: ", total);
             cambio = pagoCon - total;
         }
- 
+     
         // ===== Ticket =====
         System.out.println();
         System.out.println("========== TICKET BARWOMEN =========");
