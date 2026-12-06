@@ -8,6 +8,7 @@ public class Estetica {
     static final double PRECIO_PEDICURE = 200;
     static final double PRECIO_CORTE_DAMA = 180;
     static final double PRECIO_CORTE_CABALLERO = 120;
+    static final double PRECIO_CORTE_INFANTIL = 150;
     // llama al scanner para toda la clase
     static final Scanner sc = new Scanner(System.in);
  
@@ -20,7 +21,7 @@ public class Estetica {
             case 2:
                 return PRECIO_PEDICURE;
             case 3:
-                return (tipoCorte == 1) ? PRECIO_CORTE_DAMA : PRECIO_CORTE_CABALLERO;
+                return (tipoCorte == 1) ? PRECIO_CORTE_DAMA : (tipoCorte == 2) ? PRECIO_CORTE_CABALLERO : PRECIO_CORTE_INFANTIL;
             default:
                 return 0;
         }
@@ -34,7 +35,7 @@ public class Estetica {
             case 2:
                 return "Pedicure";
             case 3:
-                return (tipoCorte == 1) ? "Corte de cabello (dama)" : "Corte de cabello (caballero)";
+                return (tipoCorte == 1) ? "Corte de cabello (dama)" : (tipoCorte == 2) ? "Corte de cabello (caballero)" : "Corte de cabello (infantil)";
             default:
                 return "Desconocido";
         }
@@ -140,16 +141,15 @@ public class Estetica {
         int totalManicures = 0;
  
         System.out.println("===== BarWomen =====");
+        System.out.println("Bienvenid@ a Bar");
         System.out.println("PROMOCION: Manicure 2x1");
  
         do {
             System.out.print("Ingresa tu nombre: ");
             nombreCliente = sc.nextLine().trim();
-        } while (nombreCliente.isEmpty());
- 
-        telefono = leerTelefono("Ingresa tu telefono (10 digitos): ");
- 
-        fechaAtencion = leerFecha("Fecha de la atencion:");
+            telefono = leerTelefono("Ingresa tu telefono (10 digitos): ");
+            fechaAtencion = leerFecha("Fecha de la atencion:");
+        } while (nombreCliente.isEmpty()); 
  
         // Menu de servicios (Sayid)
         String continuar;
@@ -163,7 +163,10 @@ public class Estetica {
  
             int tipoCorte = 0;
             if (opcion == 3) {
-                tipoCorte = leerEntero("Tipo de corte (1 = Dama, 2 = Caballero): ", 1, 2);
+                do {
+                    System.out.println("Tipo de corte (1 = Dama, 2 = Caballero, 3 = Infantil): ")
+                    tipoCorte= sc.nextInt();
+                } while (tipoCorte < 1 || tipoCorte > 3);
             }
  
             int cantidad = leerEntero("Cantidad: ", 1, Integer.MAX_VALUE);
