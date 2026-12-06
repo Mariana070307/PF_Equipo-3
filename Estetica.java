@@ -139,7 +139,7 @@ public class Estetica {
         String fechaAtencion;
         double subtotal = 0;
         int totalManicures = 0;
-        int totalproductos =0;
+        int totalProductos =0;
         StringBuilder detalle = new StringBuilder();
 
         boolean hayUltimo = false;
