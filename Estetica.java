@@ -165,12 +165,8 @@ public class Estetica {
  
             int tipoCorte = 0;
             if (opcion == 3) {
-                do {
-                    System.out.println("Tipo de corte (1 = Dama, 2 = Caballero, 3 = Infantil): ")
-                    tipoCorte= sc.nextInt();
-                } while (tipoCorte < 1 || tipoCorte > 3);
+               tipoCorte= LeerEntero(mensaje: "Tipo de corte (1 = Dama, 2 = Caballero, 3 = Infantil): ", minimo:1, maximo: 3);
             }
- 
             int cantidad = leerEntero("Cantidad: ", 1, Integer.MAX_VALUE);
  
             double precioUnit = obtenerPrecio(opcion, tipoCorte);
