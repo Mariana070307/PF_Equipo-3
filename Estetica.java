@@ -250,6 +250,8 @@ public class Estetica {
         System.out.println("Subtotal c/descuento: " + dinero(baseGravable));
         System.out.println("----Detalle----");
         System.out.println(detalle);
+        System.out.println("Total de servicios: " + totalProductos);
+        System.out.println("---------------")
         System.out.println("IVA (16%):            " + dinero(iva));
         System.out.println("TOTAL:                " + dinero(total));
         if (metodoPago == 1) {
