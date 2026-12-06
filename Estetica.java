@@ -139,6 +139,8 @@ public class Estetica {
         String fechaAtencion;
         double subtotal = 0;
         int totalManicures = 0;
+        int totalproductos =0;
+        StringBuilder detalle = new StringBuilder();
  
         System.out.println("===== BarWomen =====");
         System.out.println("Bienvenid@ a Bar");
