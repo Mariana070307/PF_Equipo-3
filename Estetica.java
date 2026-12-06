@@ -17,11 +17,11 @@ public class Estetica {
     static double obtenerPrecio(int opcion, int tipoCorte) {
         switch (opcion) {
             case 1:
-                return PRECIO_MANICURE;
+                return PRECIO_MANICURE(150);
             case 2:
-                return PRECIO_PEDICURE;
+                return PRECIO_PEDICURE(200);
             case 3:
-                return (tipoCorte == 1) ? PRECIO_CORTE_DAMA : (tipoCorte == 2) ? PRECIO_CORTE_CABALLERO : PRECIO_CORTE_INFANTIL;
+                return (tipoCorte == 1) ? PRECIO_CORTE_DAMA(180) : (tipoCorte == 2) ? PRECIO_CORTE_CABALLERO(120): PRECIO_CORTE_INFANTIL(150);
             default:
                 return 0;
         }
