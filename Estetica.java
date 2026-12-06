@@ -169,16 +169,38 @@ public class Estetica {
             System.out.println("3. Corte de cabello desde " + dinero(PRECIO_CORTE_CABALLERO));
             System.out.println("0. Retroceder");
             int opcion = leerEntero("Elige una opcion: ", 0, 3);
-
-         int tipoCorte = 0;
-          if (opcion ==3) {
-             System.out.println(" 1. Dama    "+ dinero(PRECIO_CORTE_DAMA));
-             System.out.println(" 2. Caballero "+ dinero(PRECIO_CORTE_CABALLERO));
-             System.out.println(" 3. Infantil  "+ dinero(PRECIO_CORTE_INFANTIL));
-             tipoCorte = leerEntero("Tipo de corte: ", 1, 3);
-          }
+            
+            if (opcion == 0) {
+                if (!hayUltimo) {
+                    System.out.println("No hay servicio para deshacer.");
+                } else {
+                    subtotal -= ultimoImporte;
+                    totalProductos -= ultimaCantidad;
+                    if (ultimoEraManicure) {
+                        totalManicures -= ultimaCantidad;
+                    }
+                    detalle.setLength(largoAntes); // borra la ultima linea del detalle
+                    hayUltimo = false;
+                    System.out.println("Se elimino el ultimo servicio.");
+                }
+                continue;
+            }
+            int tipoCorte = 0;
+               if (opcion ==3) {
+                   System.out.println(" 1. Dama    "+ dinero(PRECIO_CORTE_DAMA));
+                   System.out.println(" 2. Caballero "+ dinero(PRECIO_CORTE_CABALLERO));
+                   System.out.println(" 3. Infantil  "+ dinero(PRECIO_CORTE_INFANTIL));
+                   tipoCorte = leerEntero("Tipo de corte: ", 1, 3);
+                }
                 int cantidad = leerEntero(mensaje: "Cantidad: ", minimo: 1, Integer.MAX_VALUE);
-              
+                if (cantidad == 0) {
+                continue; // vuelve al menu
+                }
+                     
+            double precioUnit = obtenerPrecio(opcion, tipoCorte);
+            double importe = precioUnit * cantidad;
+            subtotal += importe;
+
             largoAntes = detalle.length();
             detalle.append(String.format("%-30s x%-3d %10s%n",
                     obtenerNombre(opcion, tipoCorte), cantidad, dinero(importe)));
@@ -187,10 +209,6 @@ public class Estetica {
             ultimoEraManicure = (opcion == 1);
             hayUltimo = true;
          
-            double precioUnit = obtenerPrecio(opcion, tipoCorte);
-            double importe = precioUnit * cantidad;
-            subtotal += importe;
-           
             if (opcion == 1) {
                 totalManicures += cantidad;
             }
