@@ -363,6 +363,7 @@ public class Estetica {
             double precioUnit = obtenerPrecio(opcion, tipoCorte);
             double importe = precioUnit * cantidad;
             subtotal += importe;
+            totalProductos += cantidad;
 
             largoAntes = detalle.length();
             detalle.append(String.format("%-30s x%-3d %10s%n",
