@@ -292,7 +292,7 @@ public class Estetica {
         int largoAntes = 0;
      
         System.out.println("===== BarWomen =====");
-        System.out.println("Bienvenid@ a Bar");
+        System.out.println("Bienvenid@ a BarWomen");
         System.out.println("PROMOCION: Manicure 2x1");
  
         do {
