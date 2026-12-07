@@ -21,9 +21,9 @@ public class Estetica {
     static final int MAX_SERVICIOS = 100;
     static int[] opcionesServicios = new int[MAX_SERVICIOS];
     static String[] nombresServicios = new String[MAX_SERVICIOS];
-    static int[] cantidadesServicios = new String[MAX_SERVCIOS];
+    static int[] cantidadesServicios = new int[MAX_SERVICIOS];
     static double[] importesServicios = new double[MAX_SERVICIOS];
-    static int[] totalRegistros = 0;
+    static int totalRegistros = 0;
 
     static final String ARCHIVO = "pedidos.txt";
     //Funciones
@@ -151,7 +151,7 @@ public class Estetica {
 
  static String leerTextoNoVacio(String mensaje) {
      while (true) {
-        System.out.print(mensajes);
+        System.out.print(mensaje);
         String texto = sc.nextLine().trim();
         if (!texto.isEmpty()) {
            return texto;
@@ -175,15 +175,15 @@ public class Estetica {
      StringBuilder texto = new StringBuilder();
      for (int i = 0; i < orden.length; i++) {
          int k = orden[i];
-         textos.append(String.format("%-30s x%-3d %10s%n",
+         texto.append(String.format("%-30s x%-3d %10s%n",
                   nombresServicios[k], cantidadesServicios[k], dinero(importesServicios[k])));
      }
      return texto.toString();
  }
  
- static int buscadarServicios(String nombreBuscado) {
+ static int buscadorServicios(String nombreBuscado) {
   for (int i = 0; i < totalRegistros; i++) {
-      if (nombresServicios[i].equalsIngoreCase(nombreBuscado)) {
+      if (nombresServicios[i].equalsIgnoreCase(nombreBuscado)) {
         return i;
       }
   }
@@ -191,16 +191,16 @@ public class Estetica {
  }
 
  static String textoBusqueda(String nombreBuscado) {
-    int pos = buscadorServicio(nombreBuscado);
+    int pos = buscadorServicios(nombreBuscado);
     if (pos == -1) {
         return "No se se encontro el servicio \"" + nombreBuscado + "\".";
     }
     return "Encontrado: " + nombresServicios[pos] + " x" + cantidadesServicios[pos]
-           + " = " + dinero(importesServicios[pos];
+           + " = " + dinero(importesServicios[pos]);
  }
 
- static int[] indeceOrdenadosPorImporte() {
-     int[] orden = crearIndices();
+ static int[] indicesOrdenadosPorImporte() {
+     int[] orden = crearIndice();
      for (int i = 0; i < totalRegistros - 1; i++) {
          for (int j = 0; j < totalRegistros- 1; j++) {
              if (importesServicios[orden[j]] > importesServicios[orden[j + 1]]) {
@@ -216,7 +216,7 @@ public class Estetica {
  static boolean guardarPedido(String cliente, String telefono, String fecha, double total) {
         try (PrintWriter salida = new PrintWriter(new FileWriter(ARCHIVO, true))) {
             salida.println("Cliente: " + cliente + " | Tel: " + telefono + " | Fecha: " + fecha);
-            salida.print(listarServicios(crearIndices()));
+            salida.print(listarServicios(crearIndice()));
             salida.println("TOTAL: " + dinero(total));
             salida.println("--------------------");
             return true;
@@ -254,7 +254,7 @@ public class Estetica {
     static String procesarConsulta(int opcion) {
         switch (opcion) {
             case 1:
-                return listarServicios(crearIndices()).trim();
+                return listarServicios(crearIndice()).trim();
             case 2:
                 return textoBusqueda(
                          leerTextoNoVacio("Nombre del servicio (ej. Manicure, Pedicure, Corte de cabello (dama)): "));
@@ -339,7 +339,7 @@ public class Estetica {
                    System.out.println(" 3. Infantil  "+ dinero(PRECIO_CORTE_INFANTIL));
                    tipoCorte = leerEntero("Tipo de corte: ", 1, 3);
                 }
-                int cantidad = leerEntero(mensaje: "Cantidad: ", minimo: 1, Integer.MAX_VALUE);
+                int cantidad = leerEntero("Cantidad: ", 1, Integer.MAX_VALUE);
                 if (cantidad == 0) {
                 continue;
                 }
@@ -357,12 +357,12 @@ public class Estetica {
             hayUltimo = true;
          
             if (totalRegistros < MAX_SERVICIOS) {
-               opcionesServicios[totalREgistros] = opcion;
-               nombresServicios[totalRegistros] = ontenerNombre(opcion, tipoCorte);
+               opcionesServicios[totalRegistros] = opcion;
+               nombresServicios[totalRegistros] = obtenerNombre(opcion, tipoCorte);
                cantidadesServicios[totalRegistros] = cantidad;
                importesServicios[totalRegistros] = importe;
                totalRegistros++;
-         
+            }
             if (opcion == 1) {
                 totalManicures += cantidad;
             }
@@ -374,7 +374,7 @@ public class Estetica {
             continuar = sc.nextLine().trim().toUpperCase();
         } while (!continuar.equals("N"));
 
-         menuConsultantes();
+         menuConsultas();
  
         double descuento = calcularDescuento(totalManicures, PRECIO_MANICURE);
         double baseGravable = subtotal - descuento;
@@ -421,8 +421,8 @@ public class Estetica {
         System.out.println("Gracias por su visita, " + nombreCliente + "!");
 
         System.out.println(guardarPedido(nombreCliente, telefono, fechaAtencion, total)
-                ?"pedido guardado en " + ARCHIVOS : "No se pudo guardar el pedido.");
+                ?"pedido guardado en " + ARCHIVO : "No se pudo guardar el pedido.");
         System.out.println("--- PEDIDOS GUARDADOS ---");
-        System.out.println(leerArchivos());
+        System.out.println(leerArchivo());
     }
 }
