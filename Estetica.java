@@ -14,9 +14,18 @@ public class Estetica {
     static final double PRECIO_CORTE_DAMA = 180;
     static final double PRECIO_CORTE_CABALLERO = 120;
     static final double PRECIO_CORTE_INFANTIL = 150;
+  
     // llama al scanner para toda la clase
     static final Scanner sc = new Scanner(System.in);
- 
+
+    static final int MAX_SERVICIOS = 100;
+    static int[] opcionesServicios = new int[MAX_SERVICIOS];
+    static String[] nombresServicios = new String[MAX_SERVICIOS];
+    static int[] cantidadesServicios = new String[MAX_SERVCIOS];
+    static double[] importesServicios = new double[MAX_SERVICIOS];
+    static int[] totalRegistros = 0;
+
+    static final String ARCHIVO = "pedidos.txt";
     //Funciones
     //modulo precios 
     static double obtenerPrecio(int opcion, int tipoCorte) {
@@ -26,7 +35,8 @@ public class Estetica {
             case 2:
                 return PRECIO_PEDICURE;
             case 3:
-                return (tipoCorte == 1) ? PRECIO_CORTE_DAMA: (tipoCorte == 2) ? PRECIO_CORTE_CABALLERO: PRECIO_CORTE_INFANTIL;
+                return (tipoCorte == 1) ? PRECIO_CORTE_DAMA 
+                         : (tipoCorte == 2) ? PRECIO_CORTE_CABALLERO: PRECIO_CORTE_INFANTIL;
             default:
                 return 0;
         }
@@ -40,7 +50,8 @@ public class Estetica {
             case 2:
                 return "Pedicure";
             case 3:
-                return (tipoCorte == 1) ? "Corte de cabello (dama)" : (tipoCorte == 2) ? "Corte de cabello (caballero)" : "Corte de cabello (infantil)";
+                return (tipoCorte == 1) ? "Corte de cabello (dama)" 
+                         : (tipoCorte == 2) ? "Corte de cabello (caballero)" : "Corte de cabello (infantil)";
             default:
                 return "Desconocido";
         }
@@ -48,7 +59,7 @@ public class Estetica {
  
     // modulo descuento
     static double calcularDescuento(int totalManicures, double precioManicure) {
-        return (totalManicures / 2) * precioManicure; // division entera
+        return (totalManicures / 2) * precioManicure; 
     }
  
     static double calcularIVA(double base) {
@@ -148,6 +159,7 @@ public class Estetica {
         System.out.println("Este dato no puede estar vacio.");
      }
  }
+ 
  static int[] crearIndice() {
     int[] orden = new int[totalRegistros];
     for (int i = 0; i < totalRegistros; i++) {
@@ -168,6 +180,7 @@ public class Estetica {
      }
      return texto.toString();
  }
+ 
  static int buscadarServicios(String nombreBuscado) {
   for (int i = 0; i < totalRegistros; i++) {
       if (nombresServicios[i].equalsIngoreCase(nombreBuscado)) {
@@ -199,6 +212,7 @@ public class Estetica {
      }
      return orden;
  }
+ 
  static boolean guardarPedido(String cliente, String telefono, String fecha, double total) {
         try (PrintWriter salida = new PrintWriter(new FileWriter(ARCHIVO, true))) {
             salida.println("Cliente: " + cliente + " | Tel: " + telefono + " | Fecha: " + fecha);
@@ -226,6 +240,7 @@ public class Estetica {
         }
         return texto.toString();
     }
+ 
     static void mostrarMenuConsultas() {
         System.out.println();
         System.out.println("--- CONSULTAS DEL PEDIDO ---");
@@ -241,7 +256,8 @@ public class Estetica {
             case 1:
                 return listarServicios(crearIndices()).trim();
             case 2:
-                return textoBusqueda(leerTextoNoVacio("Nombre del servicio (ej. Manicure, Pedicure, Corte de cabello (dama)): "));
+                return textoBusqueda(
+                         leerTextoNoVacio("Nombre del servicio (ej. Manicure, Pedicure, Corte de cabello (dama)): "));
             case 3:
                 return "--- De menor a mayor importe ---\n" + listarServicios(indicesOrdenadosPorImporte()).trim();
             case 4:
@@ -325,7 +341,7 @@ public class Estetica {
                 }
                 int cantidad = leerEntero(mensaje: "Cantidad: ", minimo: 1, Integer.MAX_VALUE);
                 if (cantidad == 0) {
-                continue; // vuelve al menu
+                continue;
                 }
                      
             double precioUnit = obtenerPrecio(opcion, tipoCorte);
@@ -365,7 +381,7 @@ public class Estetica {
         double iva = calcularIVA(baseGravable);
         double total = calcularTotal(baseGravable, iva);
  
-        // ===== Metodo de pago (DESPUES del ciclo y de calcular total) =====
+        // ===== Metodo de pago =====
         System.out.println();
         System.out.println("Total a pagar: " + dinero(total));
         System.out.println("1. Efectivo");
