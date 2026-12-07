@@ -305,9 +305,14 @@ public class Estetica {
         System.out.println("PROMOCION: Manicure 2x1");
  
         do {
-            System.out.print("Ingresa tu nombre: ");
-            nombreCliente = sc.nextLine().trim();
-        } while (nombreCliente.isEmpty() || isInt(nombreCliente)); 
+            System.out.println("Dame tu nombre: ");
+                nombreCliente = sc.nextLine().trim();
+                if(nombreCliente.length() < 3) {
+                    System.out.println("El nombre debe tener mínimo 3 letras, solo caracteres");
+                } else if (!nombreCliente.matches("[\\p{L} ]+")){
+                    System.out.println("El nombre puede tener espacios y letras, intentalo de nuevo");
+                }
+        } while (nombreCliente.length() < 3 || !nombreCliente.matches("[\\p{L} ]+")); 
 
         telefono = leerTelefono("Ingresa tu telefono (10 digitos): ");
         fechaAtencion = leerFecha("Fecha de la atencion:");
