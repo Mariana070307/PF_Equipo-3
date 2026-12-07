@@ -380,9 +380,14 @@ public class Estetica {
  
             System.out.println("Agregado: " + obtenerNombre(opcion, tipoCorte)
                     + " x" + cantidad + " = " + dinero(importe));
- 
-            System.out.print("Desea agregar otro servicio? (S/N): ");
-            continuar = sc.nextLine().trim().toUpperCase();
+         
+            String si = "S";
+            String no = "N";
+            do {
+                System.out.print("Desea agregar otro servicio? (S/N): ");
+                continuar = sc.nextLine().trim().toUpperCase();
+            } while (!continuar.equals(si) && !continuar.equals(no));
+         
         } while (!continuar.equals("N"));
 
          menuConsultas();
