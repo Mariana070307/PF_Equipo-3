@@ -276,6 +276,16 @@ public class Estetica {
         } while (opcion != 0);
     }
  
+     static boolean isInt(String n) {
+        try {  
+            Double.parseDouble(n);  
+            System.out.println("El nombre no puede ser numeros");
+            return true;
+        } catch(NumberFormatException e){  
+            return false;  
+        }  
+    }
+ 
     public static void main(String[] args) {
         String nombreCliente;
         String telefono;
@@ -300,7 +310,7 @@ public class Estetica {
             nombreCliente = sc.nextLine().trim();
             telefono = leerTelefono("Ingresa tu telefono (10 digitos): ");
             fechaAtencion = leerFecha("Fecha de la atencion:");
-        } while (nombreCliente.isEmpty()); 
+        } while (nombreCliente.isEmpty() || isInt(nombreCliente)); 
  
         // Menu de servicios (Sayid)
         String continuar = "S";
