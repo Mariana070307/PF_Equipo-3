@@ -137,6 +137,128 @@ public class Estetica {
         int dia = leerEntero("  Dia: ", 1, diasEnMes(mes, anio));
         return String.format("%02d/%02d/%04d", dia, mes, anio);
     }
+
+ static String leerTextoNoVacio(String mensaje) {
+     while (true) {
+        System.out.print(mensajes);
+        String texto = sc.nextLine().trim();
+        if (!texto.isEmpty()) {
+           return texto;
+        }
+        System.out.println("Este dato no puede estar vacio.");
+     }
+ }
+ static int[] crearIndice() {
+    int[] orden = new int[totalRegistros];
+    for (int i = 0; i < totalRegistros; i++) {
+        orden[i] = i;
+    }
+    return orden;
+ }
+
+ static String listarServicios(int[] orden) {
+     if (orden.length == 0) {
+         return "Aun no hay servicios agregados.\n";
+     }
+     StringBuilder texto = new StringBuilder();
+     for (int i = 0; i < orden.length; i++) {
+         int k = orden[i];
+         textos.append(String.format("%-30s x%-3d %10s%n",
+                  nombresServicios[k], cantidadesServicios[k], dinero(importesServicios[k])));
+     }
+     return texto.toString();
+ }
+ static int buscadarServicios(String nombreBuscado) {
+  for (int i = 0; i < totalRegistros; i++) {
+      if (nombresServicios[i].equalsIngoreCase(nombreBuscado)) {
+        return i;
+      }
+  }
+  return -1;
+ }
+
+ static String textoBusqueda(String nombreBuscado) {
+    int pos = buscadorServicio(nombreBuscado);
+    if (pos == -1) {
+        return "No se se encontro el servicio \"" + nombreBuscado + "\".";
+    }
+    return "Encontrado: " + nombresServicios[pos] + " x" + cantidadesServicios[pos]
+           + " = " + dinero(importesServicios[pos];
+ }
+
+ static int[] indeceOrdenadosPorImporte() {
+     int[] orden = crearIndices();
+     for (int i = 0; i < totalRegistros - 1; i++) {
+         for (int j = 0; j < totalRegistros- 1; j++) {
+             if (importesServicios[orden[j]] > importesServicios[orden[j + 1]]) {
+                int aux = orden[j];
+                orden[j] = orden[j + 1];
+                orden[j + 1] = aux;
+             }
+         }
+     }
+     return orden;
+ }
+ static boolean guardarPedido(String cliente, String telefono, String fecha, double total) {
+        try (PrintWriter salida = new PrintWriter(new FileWriter(ARCHIVO, true))) {
+            salida.println("Cliente: " + cliente + " | Tel: " + telefono + " | Fecha: " + fecha);
+            salida.print(listarServicios(crearIndices()));
+            salida.println("TOTAL: " + dinero(total));
+            salida.println("--------------------");
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    static String leerArchivo() {
+        File archivo = new File(ARCHIVO);
+        if (!archivo.exists()) {
+            return "Aun no hay pedidos guardados.";
+        }
+        StringBuilder texto = new StringBuilder();
+        try (Scanner lector = new Scanner(archivo)) {
+            while (lector.hasNextLine()) {
+                texto.append(lector.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "No se pudo abrir el archivo.";
+        }
+        return texto.toString();
+    }
+    static void mostrarMenuConsultas() {
+        System.out.println();
+        System.out.println("--- CONSULTAS DEL PEDIDO ---");
+        System.out.println("1. Consultar servicios agregados");
+        System.out.println("2. Buscar un servicio por nombre");
+        System.out.println("3. Ver servicios ordenados por importe");
+        System.out.println("4. Ver pedidos guardados (archivo)");
+        System.out.println("0. Continuar al pago");
+    }
+
+    static String procesarConsulta(int opcion) {
+        switch (opcion) {
+            case 1:
+                return listarServicios(crearIndices()).trim();
+            case 2:
+                return textoBusqueda(leerTextoNoVacio("Nombre del servicio (ej. Manicure, Pedicure, Corte de cabello (dama)): "));
+            case 3:
+                return "--- De menor a mayor importe ---\n" + listarServicios(indicesOrdenadosPorImporte()).trim();
+            case 4:
+                return leerArchivo().trim();
+            default:
+                return "Continuamos con el pago.";
+        }
+    }
+
+    static void menuConsultas() {
+        int opcion;
+        do {
+            mostrarMenuConsultas();
+            opcion = leerEntero("Elige una opcion: ", 0, 4);
+            System.out.println(procesarConsulta(opcion));
+        } while (opcion != 0);
+    }
  
     public static void main(String[] args) {
         String nombreCliente;
@@ -186,6 +308,10 @@ public class Estetica {
                     }
                     detalle.setLength(largoAntes); // borra la ultima linea del detalle
                     hayUltimo = false;
+
+                 if (totalRegistros > 0) {
+                     totalRegistros--;
+                    }
                     System.out.println("Se elimino el ultimo servicio.");
                 }
                 continue;
@@ -214,6 +340,13 @@ public class Estetica {
             ultimoEraManicure = (opcion == 1);
             hayUltimo = true;
          
+            if (totalRegistros < MAX_SERVICIOS) {
+               opcionesServicios[totalREgistros] = opcion;
+               nombresServicios[totalRegistros] = ontenerNombre(opcion, tipoCorte);
+               cantidadesServicios[totalRegistros] = cantidad;
+               importesServicios[totalRegistros] = importe;
+               totalRegistros++;
+         
             if (opcion == 1) {
                 totalManicures += cantidad;
             }
@@ -224,6 +357,8 @@ public class Estetica {
             System.out.print("Desea agregar otro servicio? (S/N): ");
             continuar = sc.nextLine().trim().toUpperCase();
         } while (!continuar.equals("N"));
+
+         menuConsultantes();
  
         double descuento = calcularDescuento(totalManicures, PRECIO_MANICURE);
         double baseGravable = subtotal - descuento;
@@ -268,5 +403,10 @@ public class Estetica {
         }
         System.out.println("====================================");
         System.out.println("Gracias por su visita, " + nombreCliente + "!");
+
+        System.out.println(guardarPedido(nombreCliente, telefono, fechaAtencion, total)
+                ?"pedido guardado en " + ARCHIVOS : "No se pudo guardar el pedido.");
+        System.out.println("--- PEDIDOS GUARDADOS ---");
+        System.out.println(leerArchivos());
     }
 }
