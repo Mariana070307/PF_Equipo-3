@@ -4,7 +4,7 @@ import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
- 
+
 public class Estetica {
  
     // declaracion de constantes 
@@ -215,10 +215,9 @@ public class Estetica {
  
  static boolean guardarPedido(String cliente, String telefono, String fecha, double total) {
         try (PrintWriter salida = new PrintWriter(new FileWriter(ARCHIVO, true))) {
-            salida.println("Cliente: " + cliente + " | Tel: " + telefono + " | Fecha: " + fecha);
+            salida.println(/*Cliente*/ cliente + "," /*Tel*/ + telefono + "," /*Fecha*/ + fecha);
             salida.print(listarServicios(crearIndice()));
-            salida.println("TOTAL: " + dinero(total));
-            salida.println("--------------------");
+            salida.println(/*TOTAL*/ dinero(total));
             return true;
         } catch (IOException e) {
             return false;
@@ -275,8 +274,8 @@ public class Estetica {
             System.out.println(procesarConsulta(opcion));
         } while (opcion != 0);
     }
- 
-     static boolean isInt(String n) {
+
+    static boolean isInt(String n) {
         try {  
             Double.parseDouble(n);  
             System.out.println("El nombre no puede ser numeros");
@@ -302,15 +301,17 @@ public class Estetica {
         int largoAntes = 0;
      
         System.out.println("===== BarWomen =====");
-        System.out.println("Bienvenid@ a Bar");
+        System.out.println("Bienvenid@ a BarWomen");
         System.out.println("PROMOCION: Manicure 2x1");
  
         do {
             System.out.print("Ingresa tu nombre: ");
             nombreCliente = sc.nextLine().trim();
-            telefono = leerTelefono("Ingresa tu telefono (10 digitos): ");
-            fechaAtencion = leerFecha("Fecha de la atencion:");
         } while (nombreCliente.isEmpty() || isInt(nombreCliente)); 
+
+        telefono = leerTelefono("Ingresa tu telefono (10 digitos): ");
+        fechaAtencion = leerFecha("Fecha de la atencion:");
+        
  
         // Menu de servicios (Sayid)
         String continuar = "S";
@@ -320,7 +321,7 @@ public class Estetica {
             System.out.println("1. Manicure (2x1) " + dinero(PRECIO_MANICURE));
             System.out.println("2. Pedicure       " + dinero(PRECIO_PEDICURE));
             System.out.println("3. Corte de cabello desde " + dinero(PRECIO_CORTE_CABALLERO));
-            System.out.println("0. Retroceder");
+            System.out.println("0. Deshacer Ultimo Servicio");
             int opcion = leerEntero("Elige una opcion: ", 0, 3);
             
             if (opcion == 0) {
